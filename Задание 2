@@ -1,0 +1,29 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class Task1WriteFromKeyboard {
+    public static void main(String[] args) {
+        String fileName = "notes.txt";
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Введите строки для записи в файл.");
+        System.out.println("Пустая строка — завершение ввода:");
+
+        // append = false → файл перезаписывается (создаётся заново)
+        try (FileWriter writer = new FileWriter(fileName, false)) {
+            while (true) {
+                String line = sc.nextLine();
+                if (line.isEmpty()) break;          // конец ввода
+                writer.write(line);
+                writer.write(System.lineSeparator()); // перевод строки
+            }
+            writer.flush();
+            System.out.println("Данные записаны в файл: " + fileName);
+        } catch (IOException ex) {
+            System.out.println("Ошибка записи: " + ex.getMessage());
+        } finally {
+            sc.close();
+        }
+    }
+}
